@@ -4,4 +4,4 @@ install:
   stage: install
   image: node:26-alpine
   script:
-    - npm ci
+    - npm install
