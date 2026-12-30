@@ -1,4 +1,3 @@
-// eslint-disable-next-line prettier/prettier
 import { IsString, Matches, MaxLength, MinLength } from 'class-validator';
 
 export class AuthCredentialsDto {
