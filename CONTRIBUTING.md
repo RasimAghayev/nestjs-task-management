@@ -21,10 +21,13 @@ This project and everyone participating in it is governed by our [Code of Conduc
 
 1. Fork the repository
 2. Clone your fork: `git clone https://github.com/YOUR_USERNAME/nestjs-task-management.git`
-3. Create a new branch: `git checkout -b feature/your-feature-name`
+3. Open (or pick) an issue, then create a branch named `<type>/<issue-number>-<short-slug>` from `test`, e.g. `git checkout -b feat/42-task-labels test`.
+   `<type>` is one of `feat fix chore docs test refactor perf ci build style security sync` (`sync/*` is used by the back-merge automation).
 4. Make your changes
-5. Test your changes
-6. Submit a pull request
+5. Test your changes (`npm run lint`, `npm test`, `npm run test:e2e`)
+6. Submit a pull request against `test` with `Closes #<issue-number>` in the description
+
+The branch flow is `<type>/<issue>-<slug> → test → preview → main` (enforced by the `branch-flow-guard` check); never push directly to `test`, `preview` or `main`.
 
 ## How to Contribute
 
