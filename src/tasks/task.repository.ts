@@ -1,11 +1,18 @@
+import { Injectable } from '@nestjs/common';
+import { DataSource, Repository } from 'typeorm';
 import { Task } from './task.entity';
-import { EntityRepository, Repository } from 'typeorm';
 import { CreateTaskDto } from './dto/create-task.dto';
 import { TaskStatus } from './task-status.enum';
 import { GetTasksFilterDto } from './dto/get-tasks-filter.dto';
 
-@EntityRepository(Task)
+// typeorm 0.3 removed @EntityRepository: a custom repository is now a provider
+// that extends Repository<Task> on top of the DataSource's entity manager.
+@Injectable()
 export class TaskRepository extends Repository<Task> {
+  constructor(dataSource: DataSource) {
+    super(Task, dataSource.createEntityManager());
+  }
+
   async getTasks(filterDto: GetTasksFilterDto): Promise<Task[]> {
     const { status, search } = filterDto;
     const query = this.createQueryBuilder('task');
@@ -20,13 +27,10 @@ export class TaskRepository extends Repository<Task> {
     }
     return await query.getMany();
   }
+
   async createTask(createTaskDto: CreateTaskDto): Promise<Task> {
     const { title, description } = createTaskDto;
-    const task = new Task();
-    task.title = title;
-    task.description = description;
-    task.status = TaskStatus.OPEN;
-    await task.save();
-    return task;
+    const task = this.create({ title, description, status: TaskStatus.OPEN });
+    return this.save(task);
   }
 }

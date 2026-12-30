@@ -16,8 +16,9 @@ jobs:
 
     strategy:
       matrix:
-        node-version: [12.x, 14.x, 16.x]
-        # See supported Node.js release schedule at https://nodejs.org/en/about/releases/
+        # Active LTS (26.x "Lithium"). Nest 12, typeorm 0.3 and jest's require(esm) need Node >= 24.9.
+        # See supported Node.js release schedule at https://nodejs.org/en/about/previous-releases
+        node-version: [26.x]
 
     steps:
     - uses: actions/checkout@v7
